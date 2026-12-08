@@ -211,7 +211,7 @@ export default class SpotifyClient {
         return client;
     }
 
-    private async check_oauth() {
+    private async check_oauth(): Promise<boolean> {
         if (this.oauth.expired()) {
             console.log("oauth token expired");
 
@@ -221,16 +221,17 @@ export default class SpotifyClient {
             if (refreshed_oauth === null) {
                 console.log("failed to refresh oauth token");
                 OAuth.remove(this.env);
+                return false;
             } else {
                 this.set_oauth(refreshed_oauth);
-                refreshed_oauth.persist(this.env);
+                return true;
             }
         }
+
+        return true;
     }
 
     private async fetch<T>(path: string): Promise<FetchResult<T>> {
-        await this.check_oauth();
-
         const url = path.startsWith("http")
             ? path
             : `https://api.spotify.com/v1${path}`;

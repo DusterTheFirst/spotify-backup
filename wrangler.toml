@@ -1,9 +1,8 @@
 name = "spotify-backup"
 main = "src/index.ts"
-compatibility_date = "2022-05-22"
+compatibility_date = "2026-12-08"
 
 account_id = "90d15a1372995fa5ca0b476c1addce38"
-usage_model = "bundled"
 workers_dev = false
 route = { pattern = "spotify-backup.dusterthefirst.com/*", zone_id = "c3c0473cff588d953e94751745d61334" }
 

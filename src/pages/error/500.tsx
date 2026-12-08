@@ -13,7 +13,7 @@ export default function server_error(
         <Error status={500}>
             <p>The server encountered an unknown error.</p>
             <pre>{message}</pre>
-            {error !== undefined ?? (
+            {error !== undefined && (
                 <pre>{JSON.stringify(error, undefined, 4)}</pre>
             )}
             <li>
